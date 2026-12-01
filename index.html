@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>မင်္ဂလာပါ - အထူးအစီအစဉ်</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      text-align: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    p {
+      font-size: 1.15rem;
+      color: #b0b0c3;
+      margin-bottom: 2rem;
+    }
+
+    #surpriseBtn {
+      padding: 15px 30px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #1e1e2f;
+      background-color: #00e5ff;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s;
+      position: absolute;
+      top: 58%;
+    }
+
+    #surpriseBtn:hover {
+      background-color: #6effff;
+    }
+
+    #reveal {
+      display: none;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="intro">
+    <h1>ဟေ့! မင်းအတွက် တစ်ခုခု လုပ်ထားတယ်။</h1>
+    <p>အံ့အားသင့်စရာကို ကြည့်ဖို့ အောက်က ခလုတ်ကို နှိပ်လိုက်ပါ။</p>
+  </div>
+
+  <button id="surpriseBtn">ဒီမှာ နှိပ်ပါ!</button>
+
+  <div id="reveal">
+    <h1>🎉 မိသွားပြီ! 🎉</h1>
+    <p>ခလုတ်ကို တကယ် ဖမ်းမိသွားပြီပဲ။ ဒီနေ့ တစ်နေ့တာ ပျော်ရွှင်ပါစေ!</p>
+  </div>
+
+  <script>
+    const btn = document.getElementById('surpriseBtn');
+    const intro = document.getElementById('intro');
+    const reveal = document.getElementById('reveal');
+    let dodgeCount = 0;
+    const maxDodges = 5;
+
+    function moveButton() {
+      if (dodgeCount < maxDodges) {
+        dodgeCount++;
+        const maxX = window.innerWidth - btn.offsetWidth - 20;
+        const maxY = window.innerHeight - btn.offsetHeight - 20;
+        const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+        btn.style.left = randomX + 'px';
+        btn.style.top = randomY + 'px';
+
+        if (dodgeCount === 3) {
+          btn.textContent = "နှေးလိုက်တာ!";
+        } else if (dodgeCount === maxDodges) {
+          btn.textContent = "ကဲ နှိပ်တော့ နှိပ်တော့";
+        }
+      }
+    }
+
+    btn.addEventListener('mouseover', moveButton);
+    btn.addEventListener('touchstart', (e) => {
+      if (dodgeCount < maxDodges) {
+        e.preventDefault();
+        moveButton();
+      }
+    });
+
+    btn.addEventListener('click', () => {
+      intro.style.display = 'none';
+      btn.style.display = 'none';
+      reveal.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
