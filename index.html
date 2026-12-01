@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>မင်္ဂလာပါ - အထူးအစီအစဉ်</title>
+  <title>給你的小驚喜</title>
   <style>
     body {
       margin: 0;
@@ -14,7 +14,7 @@
       align-items: center;
       background: linear-gradient(135deg, #1e1e2f, #2a2a40);
       color: #ffffff;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       overflow: hidden;
       text-align: center;
       padding: 16px;
@@ -64,18 +64,30 @@
 <body>
 
   <div id="intro">
-    <h1>ဟေ့! မင်းအတွက် တစ်ခုခု လုပ်ထားတယ်။</h1>
-    <p>အံ့အားသင့်စရာကို ကြည့်ဖို့ အောက်က ခလုတ်ကို နှိပ်လိုက်ပါ။</p>
+    <h1 id="greetingTitle">嗨！我幫你準備了一個東西。</h1>
+    <p id="greetingSub">點下面的按鈕看看是什麼驚喜吧！</p>
   </div>
 
-  <button id="surpriseBtn">ဒီမှာ နှိပ်ပါ!</button>
+  <button id="surpriseBtn">點我看看！</button>
 
   <div id="reveal">
-    <h1>🎉 မိသွားပြီ! 🎉</h1>
-    <p>ခလုတ်ကို တကယ် ဖမ်းမိသွားပြီပဲ။ ဒီနေ့ တစ်နေ့တာ ပျော်ရွှင်ပါစေ!</p>
+    <h1>🎉 抓到了！ 🎉</h1>
+    <p id="revealText">你真的把按鈕抓到了！祝你今天順順利利、天天開心！</p>
   </div>
 
   <script>
+    const params = new URLSearchParams(window.location.search);
+    const rawName = params.get('name');
+    const roommateName = rawName && rawName.trim() ? rawName.trim() : '室友';
+
+    const greetingTitle = document.getElementById('greetingTitle');
+    const greetingSub = document.getElementById('greetingSub');
+    const revealText = document.getElementById('revealText');
+
+    greetingTitle.textContent = `嗨 ${roommateName}！我幫你準備了一個東西。`;
+    greetingSub.textContent = `${roommateName}，點下面的按鈕看看是什麼驚喜吧！`;
+    revealText.textContent = `${roommateName}，你真的把按鈕抓到了！祝你今天順順利利、天天開心！`;
+
     const btn = document.getElementById('surpriseBtn');
     const intro = document.getElementById('intro');
     const reveal = document.getElementById('reveal');
@@ -94,9 +106,9 @@
         btn.style.top = randomY + 'px';
 
         if (dodgeCount === 3) {
-          btn.textContent = "နှေးလိုက်တာ!";
+          btn.textContent = "太慢啦！";
         } else if (dodgeCount === maxDodges) {
-          btn.textContent = "ကဲ နှိပ်တော့ နှိပ်တော့";
+          btn.textContent = "好啦好啦，你點吧";
         }
       }
     }
